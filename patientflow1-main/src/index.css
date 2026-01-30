@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Healthcare Patient Flow Intelligence Platform - Design System
+   Clean, professional, real-time operational aesthetic */
+
+@layer base {
+  :root {
+    /* Core backgrounds - clean clinical whites */
+    --background: 210 20% 98%;
+    --foreground: 215 25% 15%;
+
+    /* Card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 15%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 15%;
+
+    /* Primary - Deep Medical Teal */
+    --primary: 172 66% 35%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary - Soft blue-gray */
+    --secondary: 210 20% 94%;
+    --secondary-foreground: 215 25% 25%;
+
+    /* Muted - Subtle grays */
+    --muted: 210 15% 92%;
+    --muted-foreground: 215 15% 45%;
+
+    /* Accent - Light teal tint */
+    --accent: 172 40% 92%;
+    --accent-foreground: 172 66% 25%;
+
+    /* Destructive - Alert red */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 210 20% 88%;
+    --input: 210 20% 88%;
+    --ring: 172 66% 35%;
+
+    --radius: 0.75rem;
+
+    /* === Semantic Status Colors === */
+    --status-available: 142 71% 45%;
+    --status-available-bg: 142 60% 94%;
+    --status-busy: 38 92% 50%;
+    --status-busy-bg: 38 90% 94%;
+    --status-critical: 0 72% 51%;
+    --status-critical-bg: 0 70% 95%;
+    --status-idle: 210 15% 60%;
+    --status-idle-bg: 210 15% 95%;
+
+    /* === Alert Severity Colors === */
+    --alert-info: 199 89% 48%;
+    --alert-info-bg: 199 80% 94%;
+    --alert-warning: 38 92% 50%;
+    --alert-warning-bg: 38 90% 94%;
+    --alert-critical: 0 72% 51%;
+    --alert-critical-bg: 0 70% 95%;
+
+    /* === Department Colors === */
+    --dept-registration: 172 66% 35%;
+    --dept-diagnostics: 262 83% 58%;
+    --dept-consultation: 199 89% 48%;
+    --dept-procedures: 38 92% 50%;
+    --dept-pharmacy: 142 71% 45%;
+
+    /* === Chart Colors === */
+    --chart-1: 172 66% 35%;
+    --chart-2: 262 83% 58%;
+    --chart-3: 199 89% 48%;
+    --chart-4: 38 92% 50%;
+    --chart-5: 142 71% 45%;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 215 25% 25%;
+    --sidebar-primary: 172 66% 35%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 172 40% 94%;
+    --sidebar-accent-foreground: 172 66% 25%;
+    --sidebar-border: 210 20% 90%;
+    --sidebar-ring: 172 66% 35%;
+
+    /* === Gradients === */
+    --gradient-primary: linear-gradient(135deg, hsl(172 66% 35%), hsl(172 66% 25%));
+    --gradient-hero: linear-gradient(135deg, hsl(172 66% 35%), hsl(199 89% 48%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 20% 98%));
+
+    /* === Shadows === */
+    --shadow-sm: 0 1px 2px 0 hsl(215 25% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(215 25% 15% / 0.1), 0 2px 4px -2px hsl(215 25% 15% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(215 25% 15% / 0.1), 0 4px 6px -4px hsl(215 25% 15% / 0.1);
+    --shadow-glow: 0 0 20px hsl(172 66% 35% / 0.15);
+  }
+
+  .dark {
+    --background: 215 25% 9%;
+    --foreground: 210 20% 95%;
+
+    --card: 215 25% 12%;
+    --card-foreground: 210 20% 95%;
+
+    --popover: 215 25% 12%;
+    --popover-foreground: 210 20% 95%;
+
+    --primary: 172 66% 45%;
+    --primary-foreground: 215 25% 9%;
+
+    --secondary: 215 20% 18%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 215 20% 18%;
+    --muted-foreground: 210 15% 55%;
+
+    --accent: 172 40% 18%;
+    --accent-foreground: 172 50% 75%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 172 66% 45%;
+
+    --sidebar-background: 215 25% 10%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 172 66% 45%;
+    --sidebar-primary-foreground: 215 25% 9%;
+    --sidebar-accent: 172 30% 18%;
+    --sidebar-accent-foreground: 172 50% 75%;
+    --sidebar-border: 215 20% 18%;
+    --sidebar-ring: 172 66% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Live pulse animation for real-time indicators */
+  .animate-pulse-live {
+    animation: pulse-live 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-live {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  /* Status dot animation */
+  .animate-status-pulse {
+    animation: status-pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes status-pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.2);
+      opacity: 0.7;
+    }
+  }
+
+  /* Slide in animation */
+  .animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+
+  @keyframes slide-in {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Card hover lift */
+  .hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glass effect */
+  .glass {
+    backdrop-filter: blur(12px);
+    background: hsl(0 0% 100% / 0.8);
+  }
+}
